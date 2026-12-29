@@ -23,6 +23,7 @@ public class CtlService extends Service {
         super.onCreate();
         startForeground(1, buildNotification());
         handler = new CommandHandler(this);
+        client = new SocketClient();
         scheduler = Executors.newSingleThreadScheduledExecutor();
         scheduler.scheduleAtFixedRate(this::loop, 0, 2, TimeUnit.SECONDS);
     }
@@ -41,8 +42,8 @@ public class CtlService extends Service {
     }
 
     private void loop() {
-        if (client == null || !client.connect()) {
-            client = new SocketClient();
+        if (client == null) client = new SocketClient();
+        if (!client.isConnected()) {
             if (!client.connect()) return;
         }
         String cmd = client.readLine();

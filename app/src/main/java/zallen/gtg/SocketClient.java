@@ -15,8 +15,13 @@ public class SocketClient {
     private BufferedWriter out;
     private BufferedReader in;
 
+    public boolean isConnected() {
+        return socket != null && socket.isConnected() && !socket.isClosed();
+    }
+
     public boolean connect() {
         try {
+            if (isConnected()) return true;
             socket = new Socket(HOST, PORT);
             out = new BufferedWriter(new OutputStreamWriter(socket.getOutputStream(), StandardCharsets.UTF_8));
             in = new BufferedReader(new InputStreamReader(socket.getInputStream(), StandardCharsets.UTF_8));
@@ -28,6 +33,7 @@ public class SocketClient {
 
     public String readLine() {
         try {
+            if (in == null) return null;
             return in.readLine();
         } catch (Exception e) {
             return null;
@@ -36,6 +42,7 @@ public class SocketClient {
 
     public void send(String line) {
         try {
+            if (out == null) return;
             out.write(line + "\n");
             out.flush();
         } catch (Exception ignored) {}

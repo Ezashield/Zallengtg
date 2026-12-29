@@ -16,7 +16,7 @@
     <application
         android:allowBackup="true"
         android:label="Zallen GTG"
-        android:icon="@android:drawable/sym_def_app_icon">
+        android:icon="@drawable/ic_launcher_zallen">
 
         <activity
             android:name=".MainActivity"
