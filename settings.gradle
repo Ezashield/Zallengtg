@@ -14,7 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "ZallenGTG"
 include ':app'
-EOF.cat << 'EOF' > build.gradle
-plugins {
-    id 'com.android.application' version '8.2.0' apply false
-}
