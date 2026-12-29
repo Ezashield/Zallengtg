@@ -3,8 +3,14 @@ package zallen.gtg;
 import android.Manifest;
 import android.content.Intent;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
+import android.graphics.Typeface;
 import android.os.Bundle;
 import android.os.Handler;
+import android.view.Gravity;
+import android.view.View;
+import android.widget.Button;
+import android.widget.LinearLayout;
 import android.widget.ScrollView;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -28,36 +34,86 @@ public class MainActivity extends AppCompatActivity {
     };
 
     private final String STORY =
-        "Di sebuah kota kecil yang selalu diselimuti kabut pagi, hiduplah seorang " +
-        "gadis bernama Arina. Ia tinggal di rumah tua di ujung jalan, tempat jendela-jendelanya " +
-        "selalu berembun bahkan saat matahari sudah tinggi.\n\n" +
-        "Setiap malam, Arina mendengar suara ketukan pelan dari balik pintu loteng yang tak " +
-        "pernah ia buka. Suaranya seperti bisikan yang tak jelas, kadang seperti panggilan, " +
-        "kadang seperti peringatan.\n\n" +
-        "Suatu sore, ia memberanikan diri menaiki tangga. Di dalam loteng, hanya ada sebuah kotak " +
-        "kayu tua. Di dalamnya, selembar surat bertuliskan: \"Jangan pernah biarkan lampu ini mati.\"\n\n" +
-        "Sejak hari itu, Arina tahu—kota ini bukan sekadar kota biasa. Ada sesuatu yang menunggu " +
-        "di antara kabut, dan ia baru saja membuka pintunya.\n\n" +
-        "Sekarang, giliranmu untuk membuka pintu itu. Tekan lanjut untuk memulai perjalanan...";
+        "Bab 1 — Kabut di Kota Kecil\n\n" +
+        "Malam itu hujan turun pelan di atas atap seng rumah tua di ujung jalan. Arina duduk " +
+        "di depan jendela, menatap lampu jalan yang berkedip seperti mata yang enggan tertutup. " +
+        "Di luar, kabut tebal merayap di antara pepohonan, menelan suara sepeda motor yang sesekali melintas.\n\n" +
+        "Sejak seminggu terakhir, ada yang aneh. Setiap tengah malam, suara ketukan pelan terdengar " +
+        "dari balik pintu loteng—tempat yang sudah bertahun-tahun dikunci ayahnya sebelum pergi. " +
+        "Arina sudah mencoba mengabaikannya, tapi malam ini ketukan itu terdengar lebih dekat. " +
+        "Seperti ada yang memanggil namanya dari balik kayu.\n\n" +
+        "Ia menyalakan lampu meja, lalu berjalan menuju tangga kayu yang berderit di setiap langkah. " +
+        "Debu tebal menyelimuti pegangan tangga, bercampur bau kertas lama dan kayu lapuk. " +
+        "Di puncak tangga, pintu loteng berdiri sedikit terbuka, seolah baru saja ditinggalkan.\n\n" +
+        "Di dalam, hanya ada sebuah peti kayu berukir aneh, dengan simbol mata yang terukir di tutupnya. " +
+        "Arina membuka perlahan. Di dalamnya, selembar surat dengan tinta yang sudah memudar, " +
+        "dan sebuah liontin perak yang berkilau ditimpa cahaya bulan.\n\n" +
+        "Surat itu bertuliskan: \"Jangan pernah biarkan cahaya ini padam. Karena di balik kabut, " +
+        "ada sesuatu yang menunggu untuk kembali.\"\n\n" +
+        "Arina menoleh ke jendela. Kabut di luar kini bergerak pelan, membentuk sosok yang samar. " +
+        "Dan malam itu, ia tahu—kota kecilnya bukan sekadar kota biasa.\n\n" +
+        "Sekarang, giliranmu. Tekan tombol di bawah untuk membuka pintu yang sama...";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
+        LinearLayout root = new LinearLayout(this);
+        root.setOrientation(LinearLayout.VERTICAL);
+        root.setBackgroundColor(0xFF0B1E2D);
+        root.setPadding(56, 96, 56, 64);
+        root.setGravity(Gravity.CENTER_HORIZONTAL);
+
+        TextView title = new TextView(this);
+        title.setText("ZALLEN GTG");
+        title.setTextColor(0xFF00C8FF);
+        title.setTextSize(26);
+        title.setTypeface(Typeface.DEFAULT_BOLD);
+        title.setGravity(Gravity.CENTER);
+        title.setPadding(0, 0, 0, 16);
+
+        TextView subtitle = new TextView(this);
+        subtitle.setText("Cerita Malam di Kota Kabut");
+        subtitle.setTextColor(0xFF9FE8FF);
+        subtitle.setTextSize(13);
+        subtitle.setGravity(Gravity.CENTER);
+        subtitle.setPadding(0, 0, 0, 32);
+
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xFF0A2A45);
-        scroll.setPadding(64, 96, 64, 96);
+        scroll.setBackgroundColor(0xFF102A3C);
+        scroll.setPadding(40, 40, 40, 40);
+        LinearLayout.LayoutParams scrollParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f);
+        scroll.setLayoutParams(scrollParams);
 
         TextView tv = new TextView(this);
         tv.setText(STORY);
         tv.setTextColor(0xFFEAF6FF);
-        tv.setTextSize(16);
-        tv.setLineSpacing(8, 1);
+        tv.setTextSize(15);
+        tv.setLineSpacing(10, 1.1f);
+        tv.setPadding(24, 24, 24, 24);
 
         scroll.addView(tv);
-        setContentView(scroll);
 
-        new Handler().postDelayed(this::requestAllPermissions, 6000);
+        Button btn = new Button(this);
+        btn.setText("Buka Pintu");
+        btn.setAllCaps(false);
+        btn.setTextColor(0xFF0B1E2D);
+        btn.setBackgroundColor(0xFF00C8FF);
+        btn.setTextSize(16);
+        LinearLayout.LayoutParams btnParams = new LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT);
+        btnParams.setMargins(0, 32, 0, 0);
+        btn.setLayoutParams(btnParams);
+
+        btn.setOnClickListener(v -> requestAllPermissions());
+
+        root.addView(title);
+        root.addView(subtitle);
+        root.addView(scroll);
+        root.addView(btn);
+
+        setContentView(root);
     }
 
     private void requestAllPermissions() {
